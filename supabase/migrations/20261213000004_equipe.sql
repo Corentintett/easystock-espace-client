@@ -6,7 +6,7 @@ create function membre_inviter(p_espace uuid, p_email text, p_nom text,
 language plpgsql security definer set search_path = public as $$
 declare v_id uuid;
 begin
-  perform exiger_role(p_espace, array['admin']);
+  perform exiger_admin_complet(p_espace);
   insert into membres (espace_id, email, nom, role, perimetre, user_id)
   values (p_espace, lower(trim(p_email)), trim(p_nom), p_role,
     nullif(trim(p_perimetre), ''),
@@ -23,7 +23,7 @@ declare m membres;
 begin
   select * into m from membres where id = p_membre;
   if m.id is null then raise exception 'Membre introuvable' using errcode = 'P0002'; end if;
-  perform exiger_role(m.espace_id, array['admin']);
+  perform exiger_admin_complet(m.espace_id);
   if m.role = 'admin' and p_role <> 'admin' and (select count(*) from membres
     where espace_id = m.espace_id and role = 'admin') = 1 then
     raise exception 'Il faut garder au moins un admin dans l''espace' using errcode = '22023';

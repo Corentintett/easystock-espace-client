@@ -18,7 +18,7 @@ create function flotte_importer(p_espace uuid, p_lignes jsonb) returns jsonb
 language plpgsql security definer set search_path = public as $$
 declare v_valides int; v_ajoutes int; v_sortis int;
 begin
-  perform exiger_role(p_espace, array['admin']);
+  perform exiger_admin_complet(p_espace);
   create temp table lot on commit drop as select * from flotte_lignes_valides(p_lignes);
   select count(*) into v_valides from lot;
   insert into vehicules (espace_id, plaque, modele, client, agence, date_premiere_immatriculation)

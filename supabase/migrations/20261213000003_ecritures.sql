@@ -14,6 +14,20 @@ begin
   return v_membre;
 end $$;
 
+-- L'équipe et l'import : un admin de tout l'espace. Un admin limité à une agence
+-- élargirait son propre périmètre, ou toucherait des véhicules qu'il ne voit pas.
+create function exiger_admin_complet(p_espace uuid) returns membres
+language plpgsql stable security definer set search_path = public as $$
+declare v_membre membres;
+begin
+  v_membre := exiger_role(p_espace, array['admin']);
+  if v_membre.perimetre is not null then
+    raise exception 'Accès refusé : action réservée à un admin de tout l''espace'
+      using errcode = '42501';
+  end if;
+  return v_membre;
+end $$;
+
 create function vehicule_traitable(p_vehicule uuid) returns vehicules
 language plpgsql stable security definer set search_path = public as $$
 declare v vehicules;

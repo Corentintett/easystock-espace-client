@@ -59,3 +59,24 @@ do $$ begin
   assert (select carte_grise_etat from vehicules where plaque = 'HB-907-TR') = 'a_lire';
   assert (select perimetre is null from membres where email = 'thomas@demo.fr');
 end $$;
+
+-- Un admin limité à une agence ne gère ni l'équipe ni l'import : il élargirait
+-- son propre périmètre, ou toucherait des véhicules qu'il ne voit pas (13/12/2026).
+reset role;
+insert into auth.users (id, email) values ('00000000-0000-0000-0000-0000000000a5', 'nord@demo.fr');
+insert into membres (id, espace_id, user_id, email, nom, role, perimetre) values
+  ('20000000-0000-0000-0000-0000000000a5', '10000000-0000-0000-0000-00000000000a',
+   '00000000-0000-0000-0000-0000000000a5', 'nord@demo.fr', 'Admin Nord', 'admin', 'Nord');
+select pg_temp.en_tant_que('00000000-0000-0000-0000-0000000000a5');
+set role authenticated;
+select pg_temp.doit_refuser($$select membre_modifier('20000000-0000-0000-0000-0000000000a5',
+  'admin', null)$$, 'admin Nord qui retire son propre périmètre');
+select pg_temp.doit_refuser($$select membre_inviter('10000000-0000-0000-0000-00000000000a',
+  'z@demo.fr', 'Z', 'admin', null)$$, 'admin Nord qui invite un admin sans périmètre');
+select pg_temp.doit_refuser($$select flotte_importer('10000000-0000-0000-0000-00000000000a',
+  '[{"plaque": "GA-123-AB"}]'::jsonb)$$, 'admin Nord qui importe toute la flotte');
+reset role;
+do $$ begin
+  assert (select perimetre from membres where id = '20000000-0000-0000-0000-0000000000a5') = 'Nord';
+  assert (select count(*) from vehicules where sorti_le is not null) = 0;
+end $$;

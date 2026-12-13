@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Garde-fou d'avant-commit : taille des fichiers, lint, tests web et SQL.
+# Installation (une fois par clone) : git config core.hooksPath .githooks
+set -uo pipefail
+cd "$(git rev-parse --show-toplevel)"
+ECHECS=0
+trop_longs=$(git diff --cached --name-only --diff-filter=d | grep -E '\.(js|jsx|sql|sh|css)$' | xargs -I{} sh -c 'n=$(wc -l < "{}"); [ "$n" -gt 150 ] && echo "{} ($n lignes)"')
+[ -n "$trop_longs" ] && { echo "Fichiers de plus de 150 lignes :"; echo "$trop_longs"; ECHECS=1; }
+AJOUTS=$(git diff --cached -U0 -- . ':!.githooks' | grep -E '^\+')
+echo "$AJOUTS" | grep -nE '\bdebugger\b' && { echo "debugger oublié"; ECHECS=1; }
+echo "$AJOUTS" | grep -nE '(eyJ[A-Za-z0-9_-]{20,}|sb_secret_)' && { echo "Secret possible dans le commit"; ECHECS=1; }
+(cd web && npx oxlint --deny-warnings src >/dev/null) || { echo "Le lint échoue : cd web && npx oxlint src"; ECHECS=1; }
+(cd web && npx vitest run >/dev/null 2>&1) || { echo "Les tests web échouent : cd web && npm test"; ECHECS=1; }
+supabase/tests/lancer.sh >/dev/null 2>&1 || { echo "Les tests SQL échouent : supabase/tests/lancer.sh"; ECHECS=1; }
+exit $ECHECS

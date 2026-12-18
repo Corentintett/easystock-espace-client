@@ -1,21 +1,19 @@
 import useChargement from "./donnees/useChargement.js";
 import { lireMesEspaces } from "./donnees/lecture.api.js";
 import { noterVisite } from "./donnees/actions.api.js";
-import { seDeconnecter } from "./session/auth.api.js";
+import { lireOperateur } from "./donnees/atelier.api.js";
 import Etat from "./commun/Etat.jsx";
-import SansEspace from "./cadre/SansEspace.jsx";
-import Cadre from "./cadre/Cadre.jsx";
+import Aiguillage from "./cadre/Aiguillage.jsx";
 
-// Lit les espaces de la personne et note sa visite dans le premier.
+// Lit les espaces de la personne et si elle est opératrice EasyStock ; un
+// client voit sa visite notée dans son premier espace.
 async function ouvrirEspace(supabase, userId) {
-  const membres = await lireMesEspaces(supabase, userId);
-  if (membres.length > 0) await noterVisite(supabase, membres[0].espace.id);
-  return membres;
+  const [membres, operateur] = await Promise.all([lireMesEspaces(supabase, userId), lireOperateur(supabase, userId)]);
+  if (!operateur && membres.length > 0) await noterVisite(supabase, membres[0].espace.id);
+  return { membres, operateur };
 }
 
 export default function EspaceClient({ supabase, user }) {
   const etat = useChargement(() => ouvrirEspace(supabase, user.id), [supabase, user.id]);
-  return <Etat etat={etat}>{(membres) => membres.length === 0
-    ? <SansEspace email={user.email} onDeconnexion={() => seDeconnecter(supabase)} />
-    : <Cadre supabase={supabase} membre={membres[0]} />}</Etat>;
+  return <Etat etat={etat}>{(ouvert) => <Aiguillage supabase={supabase} user={user} {...ouvert} />}</Etat>;
 }

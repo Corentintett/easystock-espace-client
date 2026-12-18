@@ -1,11 +1,15 @@
-// Client de démonstration : les données du jeu figé, une session ouverte
-// d'office, aucun appel réseau. Sert à montrer le site sans base.
+// Client de démonstration : les données du jeu, une session ouverte d'office,
+// aucun appel réseau. « atelier » ouvre la vue EasyStock, « demo » l'espace client.
 import { fauxSupabase } from "../test/fauxSupabase.js";
-import { JEU_DEMO } from "./jeuDemo.js";
+import { creerJeuDemo } from "./jeuDemo.js";
+import { imageDemo } from "./imageDemo.js";
 
-export function clientDemo(jeu = JEU_DEMO) {
-  const client = fauxSupabase({ ...jeu, filtrer: true });
-  const session = { user: { id: "demo", email: "camille.martin@loueur-demo.fr" } };
+const COMPTES = { demo: "camille.martin@loueur-demo.fr", atelier: "atelier@easystock.example" };
+const garderLocal = (fichier) => (typeof URL.createObjectURL === "function" ? URL.createObjectURL(fichier) : imageDemo(fichier.name));
+
+export function clientDemo(jeu = creerJeuDemo(), utilisateur = "demo") {
+  const client = fauxSupabase({ ...jeu, filtrer: true, lienParDefaut: imageDemo, garder: garderLocal });
+  const session = { user: { id: utilisateur, email: COMPTES[utilisateur] } };
   client.auth = {
     getSession: () => Promise.resolve({ data: { session }, error: null }),
     onAuthStateChange: () => ({ data: { subscription: { unsubscribe: () => {} } } }),

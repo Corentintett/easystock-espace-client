@@ -14,3 +14,12 @@ describe("useRoute", () => {
     expect(result.current).toEqual({ page: "vehicule", id: "v9" });
   });
 });
+
+describe("useRoute sur d'autres pages", () => {
+  it("lit les pages qu'on lui donne", async () => {
+    const { PAGES_ATELIER } = await import("./route.js");
+    window.location.hash = "#/atelier-factures";
+    const { result } = renderHook(() => useRoute(PAGES_ATELIER));
+    expect(result.current.page).toBe("atelier-factures");
+  });
+});

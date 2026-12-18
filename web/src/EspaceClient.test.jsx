@@ -18,3 +18,13 @@ describe("EspaceClient", () => {
     expect(await screen.findByRole("alert")).toHaveTextContent("panne");
   });
 });
+
+describe("EspaceClient, côté EasyStock", () => {
+  it("ouvre l'atelier pour un opérateur, sans noter de visite", async () => {
+    window.location.hash = "#/";
+    const sb = fauxSupabase({ tables: { membres: [], operateurs: [{ nom: "Corentin" }], preparations: [] } });
+    render(<EspaceClient supabase={sb} user={{ id: "u9", email: "atelier@easystock.fr" }} />);
+    expect(await screen.findByText("Bonjour Corentin")).toBeInTheDocument();
+    expect(sb.appels.some((a) => a.rpc === "visite_noter")).toBe(false);
+  });
+});

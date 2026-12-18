@@ -6,7 +6,7 @@ const ALERTE = "id, type, etape, ouverte_le, levee_le, vehicule:vehicules(id, pl
 
 export async function lireMesEspaces(supabase, userId) {
   return verifier(await supabase.from("membres")
-    .select("id, role, nom, email, perimetre, espace:espaces(id, nom)").eq("user_id", userId));
+    .select("id, role, nom, email, perimetre, espace:espaces(id, nom, services)").eq("user_id", userId));
 }
 
 export async function lireSynthese(supabase, espaceId) {

@@ -62,3 +62,29 @@ textarea { padding: 10px 12px; }
 .fiche { display: grid; grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr); gap: 16px; align-items: start; }
 @media (max-width: 900px) { .fiche { grid-template-columns: 1fr; } }
 .colonne-fiche { display: flex; flex-direction: column; gap: 16px; }
+/* Préparations : photos horodatées, et atelier EasyStock pensé pour le téléphone. */
+.photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
+.photo { margin: 0; display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+.photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; background: #eeece7; }
+.atelier { min-height: 100vh; }
+.atelier main { max-width: 720px; margin: 0 auto; padding: 20px 16px 48px; }
+.barre-atelier { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 12px 16px; background: #de6e4d; }
+.barre-atelier .logo { padding: 0 12px 0 0; font-size: 18px; }
+.barre-atelier a { display: flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 10px; color: #1c1c1a; text-decoration: none; }
+.barre-atelier a.actif { background: #fbfaf8; font-weight: 600; }
+.barre-atelier .pied { margin-left: auto; font-size: 13px; }
+.cases-photo { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 10px; }
+.atelier .carte { padding: 18px; }
+.case-photo { position: relative; min-height: 96px; justify-content: center; align-items: center; text-align: center; padding: 12px; border: 2px dashed #d6d4ce; border-radius: 14px; background: #fff; cursor: pointer; }
+.case-photo.prise { border-style: solid; border-color: #b9d6c4; background: #dcebe2; }
+.case-photo small { font-weight: 400; color: #5c5b57; }
+.case-photo input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.bouton.large { width: 100%; min-height: 52px; font-size: 16px; }
+.bouton:disabled.large { cursor: not-allowed; }
+details > summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; }
+.choix { flex-direction: row; align-items: center; gap: 10px; font-weight: 400; min-height: 44px; }
+.choix input { min-height: 0; width: 22px; height: 22px; }
+fieldset { border: 1px solid #e6e4df; border-radius: 10px; padding: 12px 16px; }
+.bascule-demo { position: fixed; right: 16px; bottom: 16px; padding: 10px 14px; border-radius: 10px; background: #1c1c1a; font-size: 13px; }
+.bascule-demo a { color: #fbfaf8; }
+@media (max-width: 600px) { main { padding: 20px 16px 48px; } h1 { font-size: 26px; } }

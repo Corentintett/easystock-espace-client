@@ -41,3 +41,21 @@ export function ilYa(date, maintenant = new Date()) {
 export function pluriel(nombre, mot, motAuPluriel = `${mot}s`) {
   return `${milliers(nombre)} ${nombre > 1 ? motAuPluriel : mot}`;
 }
+
+export function jour(date) {
+  if (!date) return "—";
+  const p = parties(date);
+  return `${p.day}/${p.month}/${p.year}`;
+}
+
+export function euros(montant) {
+  if (montant === null || montant === undefined) return "—";
+  const texte = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" }).format(Number(montant));
+  return texte.replace(/\s/g, " ");
+}
+
+// Le jour à Paris, au format AAAA-MM-JJ des champs <input type="date">.
+export function dateDuJour(maintenant = new Date()) {
+  const p = parties(maintenant);
+  return `${p.year}-${p.month}-${p.day}`;
+}

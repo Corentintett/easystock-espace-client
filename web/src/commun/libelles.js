@@ -33,7 +33,7 @@ const PAPIERS = {
   prete: { libelle: "Prête", action: null },
 };
 
-function chercher(table, famille) {
+export function chercher(table, famille) {
   return (code) => {
     if (!(code in table)) throw new CodeInconnu(famille, code);
     return table[code];

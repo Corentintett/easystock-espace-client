@@ -2,8 +2,8 @@
 // table ou par fonction, et note chaque appel pour les vérifier.
 const FILTRES = ["select", "eq", "neq", "is", "in", "gte", "ilike", "order", "range", "limit"];
 
-// En mode « filtrer » (démo), eq et neq sur une colonne présente sont appliqués.
-const GARDER = { eq: (a, b) => a === b, neq: (a, b) => a !== b };
+// En mode « filtrer » (démo), eq, neq et in sur une colonne présente sont appliqués.
+const GARDER = { eq: (a, b) => a === b, neq: (a, b) => a !== b, in: (a, b) => b.includes(a) };
 function appliquer(lignes, appels) {
   return appels.filter(([nom]) => nom in GARDER).reduce(
     (reste, [nom, colonne, valeur]) => reste.filter((l) => !(colonne in l) || GARDER[nom](l[colonne], valeur)), lignes);
@@ -27,19 +27,23 @@ function requete(table, { tables, erreurs, filtrer }, appels) {
   return chaine;
 }
 
-function stockage({ erreurs, fichiers }, appels) {
+// Avec « garder » (démo), un fichier déposé se relit ensuite par un lien local.
+function stockage({ erreurs, fichiers, lienParDefaut, garder }, appels) {
   return {
     from: (bucket) => ({
       upload: (chemin, fichier) => {
         appels.push({ upload: bucket, chemin, fichier });
+        if (garder && !erreurs.upload) fichiers[chemin] = garder(fichier);
         return Promise.resolve({ data: { path: chemin }, error: erreurs.upload ?? null });
       },
-      createSignedUrl: (chemin) => Promise.resolve({ data: { signedUrl: fichiers[chemin] ?? `https://signe/${chemin}` }, error: null }),
+      createSignedUrl: (chemin) => Promise.resolve({ data: { signedUrl: fichiers[chemin] ?? lienParDefaut(chemin) }, error: null }),
     }),
   };
 }
 
-export function fauxSupabase({ tables = {}, rpc = {}, erreurs = {}, fichiers = {}, filtrer = false } = {}) {
+const lienSigne = (chemin) => `https://signe/${chemin}`;
+
+export function fauxSupabase({ tables = {}, rpc = {}, erreurs = {}, fichiers = {}, filtrer = false, lienParDefaut = lienSigne, garder = null } = {}) {
   const appels = [];
   const appelerRpc = (nom, args) => {
     appels.push({ rpc: nom, args });
@@ -47,5 +51,5 @@ export function fauxSupabase({ tables = {}, rpc = {}, erreurs = {}, fichiers = {
     const donnee = typeof rpc[nom] === "function" ? rpc[nom](args) : rpc[nom];
     return Promise.resolve({ data: donnee ?? null, error: null });
   };
-  return { from: (t) => requete(t, { tables, erreurs, filtrer }, appels), rpc: appelerRpc, storage: stockage({ erreurs, fichiers }, appels), appels };
+  return { from: (t) => requete(t, { tables, erreurs, filtrer }, appels), rpc: appelerRpc, storage: stockage({ erreurs, fichiers, lienParDefaut, garder }, appels), appels };
 }

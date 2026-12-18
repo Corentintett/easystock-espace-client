@@ -1,9 +1,39 @@
 # EasyStock — espace client
 
-Site où chaque loueur client suit le contrôle de ses cartes grises auprès du
-SIV : accueil des choses à faire, contrôles faits et à venir, dossiers
-d'alertes jusqu'à leur levée, fiche véhicule, import de la flotte et des
-cartes grises, équipe et accès. Charte : maquette orange du 13/12/2026.
+Site où chaque client d'EasyStock suit les services qu'il a souscrits (colonne
+`espaces.services`) :
+
+- **contrôle SIV** (`controle_siv`) : accueil des choses à faire, contrôles faits
+  et à venir, dossiers d'alertes jusqu'à leur levée, fiche véhicule ;
+- **préparation de véhicules** (`preparation`) : le client demande une
+  préparation complète ou un accueil / remise de véhicule (date, lieu,
+  commentaire) ; EasyStock planifie, commence, puis valide avec 7 photos
+  obligatoires (4 faces, intérieur avant et arrière, compteur) ; ou clôt
+  « non réalisée » (véhicule absent, clé indisponible) avec une photo de
+  l'emplacement. Un passage pour rien n'est pas facturé ;
+- partout : import de la flotte, équipe et accès, et **factures** EasyStock
+  (PDF, HT, TTC, payée / à payer), visibles des seuls admins de tout l'espace.
+
+Charte : maquette orange du 13/12/2026.
+
+## Ce que prouvent les photos
+
+EasyStock n'a pas la garde des véhicules : le client a les clés, les dépose et
+les enlève quand il veut. Une demande porte sur ce que le client déclare, sans
+contrôle de présence. Les photos prouvent l'état du véhicule **à l'heure du
+constat seulement** (horodatage du serveur) ; le rapport le dit en clair.
+
+## Atelier EasyStock
+
+Un opérateur EasyStock (table `operateurs`) n'est membre d'aucun espace : à la
+connexion, il arrive sur l'atelier (`#/atelier`), pensé pour le téléphone. Il
+voit les demandes de tous les espaces et le nom des espaces, rien d'autre (ni
+véhicules, ni contrôles, ni cartes grises : la plaque est recopiée dans la
+demande). Il dépose les factures et les marque payées, à la main. On n'ajoute un
+opérateur qu'en service_role, depuis l'éditeur SQL de Supabase :
+
+    insert into operateurs (user_id, nom)
+    select id, 'Corentin' from auth.users where email = '<adresse de l'opérateur>';
 
 ## Cloisonnement
 
@@ -13,7 +43,9 @@ Un espace par client. Le cloisonnement est **dans la base**, pas dans le site :
   son espace, et que son périmètre (un client ou une agence) si elle en a un ;
 - écriture : aucune écriture directe ; tout passe par des fonctions qui
   vérifient le rôle (admin, gestionnaire, lecture seule) et le périmètre ;
-- fichiers : `<espace>/<véhicule>/<fichier>`, même règle que les tables.
+- fichiers : `<espace>/<véhicule>/<fichier>`, même règle que les tables ;
+  photos de préparation sous `<espace>/<véhicule>/preparations/<préparation>/`,
+  déposées par l'opérateur seul ; factures sous `<espace>/factures/`.
 
 `supabase/tests/` le vérifie sur un Postgres local : `supabase/tests/lancer.sh`.
 
@@ -22,6 +54,7 @@ Un espace par client. Le cloisonnement est **dans la base**, pas dans le site :
     cd web && npm install
     npm test          # tests du site
     npm run demo      # le site sur des données fictives, sans base
+                      # (?vue=atelier : la démo côté EasyStock)
 
 Avec une vraie base : `web/.env.local` avec `VITE_SUPABASE_URL` et
 `VITE_SUPABASE_ANON_KEY` (clé anon uniquement), puis `npm run dev`.
@@ -33,3 +66,7 @@ Avec une vraie base : `web/.env.local` avec `VITE_SUPABASE_URL` et
   `prochain_controle_le` et les certificats, en service_role).
 - Lecture automatique des cartes grises déposées (état « en cours de lecture »).
 - Règles d'attribution automatique des alertes, archives zip, export des dossiers.
+- Préparations : prix non fixés (le contrat 2026-004 les renvoie à Easymove ;
+  avenant à faire pour qu'EasyStock les vende) ; aucune notification par mail.
+- Espace sans contrôle SIV : la fiche véhicule et la page Import montrent
+  encore les éléments SIV (carte grise, prochain contrôle).

@@ -17,3 +17,16 @@ describe("fauxSupabase", () => {
     expect((await sb.rpc("f")).error.message).toBe("panne");
   });
 });
+
+describe("fauxSupabase, pour la démo", () => {
+  it("applique « in » en mode filtrer", async () => {
+    const sb = fauxSupabase({ tables: { t: [{ p: "A" }, { p: "B" }] }, filtrer: true });
+    expect((await sb.from("t").select("*").in("p", ["B"])).data).toEqual([{ p: "B" }]);
+  });
+  it("relit un fichier déposé quand on le garde, sinon donne le lien par défaut", async () => {
+    const sb = fauxSupabase({ garder: (f) => `local:${f.name}`, lienParDefaut: () => "image-type" });
+    await sb.storage.from("b").upload("e/x.jpg", { name: "x.jpg" });
+    expect((await sb.storage.from("b").createSignedUrl("e/x.jpg")).data.signedUrl).toBe("local:x.jpg");
+    expect((await sb.storage.from("b").createSignedUrl("e/autre.jpg")).data.signedUrl).toBe("image-type");
+  });
+});

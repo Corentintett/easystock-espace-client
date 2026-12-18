@@ -15,3 +15,11 @@ describe("route", () => {
     expect(lien("accueil")).toBe("#/");
   });
 });
+
+describe("route de l'atelier", () => {
+  it("lit les pages de l'atelier et retombe sur sa liste", async () => {
+    const { PAGES_ATELIER } = await import("./route.js");
+    expect(lireRoute("#/atelier-preparation/p1", PAGES_ATELIER)).toEqual({ page: "atelier-preparation", id: "p1" });
+    expect(lireRoute("#/controles", PAGES_ATELIER)).toEqual({ page: "atelier", id: null });
+  });
+});

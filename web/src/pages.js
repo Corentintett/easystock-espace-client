@@ -6,10 +6,14 @@ import Vehicules from "./vehicules/Vehicules.jsx";
 import Vehicule from "./vehicule/Vehicule.jsx";
 import Import from "./import/Import.jsx";
 import Equipe from "./equipe/Equipe.jsx";
+import Preparations from "./preparations/Preparations.jsx";
+import Preparation from "./preparations/Preparation.jsx";
+import Factures from "./factures/Factures.jsx";
 
 export const PAGES_COMPOSANTS = {
   accueil: Accueil, controles: Controles, dossiers: Dossiers, vehicules: Vehicules,
-  vehicule: Vehicule, import: Import, equipe: Equipe,
+  vehicule: Vehicule, preparations: Preparations, preparation: Preparation, factures: Factures,
+  import: Import, equipe: Equipe,
 };
 
 export function composantDe(page) {

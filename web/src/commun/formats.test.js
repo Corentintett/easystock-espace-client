@@ -35,3 +35,21 @@ describe("pluriel", () => {
     expect(pluriel(2, "carte grise", "cartes grises")).toBe("2 cartes grises");
   });
 });
+
+describe("jour, euros et dateDuJour", () => {
+  it("donne la date complète", async () => {
+    const { jour } = await import("./formats.js");
+    expect(jour("2026-12-19")).toBe("19/12/2026");
+    expect(jour(null)).toBe("—");
+  });
+  it("écrit un montant en euros à la française", async () => {
+    const { euros } = await import("./formats.js");
+    expect(euros(1234.5)).toBe("1 234,50 €");
+    expect(euros("120.00")).toBe("120,00 €");
+    expect(euros(undefined)).toBe("—");
+  });
+  it("donne le jour de Paris au format des champs date", async () => {
+    const { dateDuJour } = await import("./formats.js");
+    expect(dateDuJour(new Date("2026-12-18T23:30:00Z"))).toBe("2026-12-19");
+  });
+});

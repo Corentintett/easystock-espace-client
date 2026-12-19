@@ -7,6 +7,7 @@ it("marque la page active et déconnecte", () => {
   render(<EnteteAtelier operateur={{ nom: "Corentin" }} page="atelier-preparation" onDeconnexion={onDeconnexion} />);
   expect(screen.getByText("Demandes")).toHaveClass("actif");
   expect(screen.getByText("Factures")).toHaveAttribute("href", "#/atelier-factures");
+  expect(screen.getByText("Documents")).toHaveAttribute("href", "#/atelier-documents");
   fireEvent.click(screen.getByText("Se déconnecter"));
   expect(onDeconnexion).toHaveBeenCalled();
 });

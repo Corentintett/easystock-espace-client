@@ -5,6 +5,7 @@ describe("route", () => {
   it("lit la page et l'identifiant dans l'ancre", () => {
     expect(lireRoute("#/vehicule/v1")).toEqual({ page: "vehicule", id: "v1" });
     expect(lireRoute("#/controles")).toEqual({ page: "controles", id: null });
+    expect(lireRoute("#/documents")).toEqual({ page: "documents", id: null });
   });
   it("ouvre l'accueil par défaut ou sur une page inconnue", () => {
     expect(lireRoute("")).toEqual({ page: "accueil", id: null });
@@ -21,5 +22,6 @@ describe("route de l'atelier", () => {
     const { PAGES_ATELIER } = await import("./route.js");
     expect(lireRoute("#/atelier-preparation/p1", PAGES_ATELIER)).toEqual({ page: "atelier-preparation", id: "p1" });
     expect(lireRoute("#/controles", PAGES_ATELIER)).toEqual({ page: "atelier", id: null });
+    expect(lireRoute("#/atelier-documents", PAGES_ATELIER)).toEqual({ page: "atelier-documents", id: null });
   });
 });

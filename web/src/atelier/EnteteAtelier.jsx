@@ -4,6 +4,7 @@ import { lien } from "../routage/route.js";
 const LIENS = [
   { page: "atelier", libelle: "Demandes", aussi: "atelier-preparation" },
   { page: "atelier-factures", libelle: "Factures" },
+  { page: "atelier-documents", libelle: "Documents" },
 ];
 
 export default function EnteteAtelier({ operateur, page, onDeconnexion }) {

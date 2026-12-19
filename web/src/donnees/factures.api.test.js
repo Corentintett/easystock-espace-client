@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { fauxSupabase } from "../test/fauxSupabase.js";
-import { lireFactures, lireToutesFactures, lireEspaces, lirePreparationsFaites, deposerFacture, marquerPayee, FichierNonPdf } from "./factures.api.js";
+import { lireFactures, lireToutesFactures, lireEspaces, lirePreparationsFaites, deposerFacture, marquerPayee, FichierNonPdf, estPdf } from "./factures.api.js";
 
 const saisie = { espaceId: "e1", numero: "F 2026/001", emiseLe: "2026-12-18", montantHt: "100", montantTtc: "120", preparations: ["p1"] };
 
@@ -16,6 +16,17 @@ describe("factures.api — lectures", () => {
     expect(await lireEspaces(sb)).toEqual([{ id: "e1" }]);
     expect(await lirePreparationsFaites(sb, "e1")).toHaveLength(1);
     expect(sb.appels[2].chaine.appels).toContainEqual(["eq", "statut", "faite"]);
+  });
+});
+
+describe("estPdf", () => {
+  it("reconnaît un PDF par son type ou son extension", () => {
+    expect(estPdf(new File(["%PDF"], "c", { type: "application/pdf" }))).toBe(true);
+    expect(estPdf(new File(["%PDF"], "CONTRAT.PDF"))).toBe(true);
+  });
+  it("refuse une image ou un document Word", () => {
+    expect(estPdf(new File(["x"], "pv.jpg", { type: "image/jpeg" }))).toBe(false);
+    expect(estPdf(new File(["x"], "c.docx"))).toBe(false);
   });
 });
 

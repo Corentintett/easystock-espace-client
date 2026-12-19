@@ -12,7 +12,11 @@ Site où chaque client d'EasyStock suit les services qu'il a souscrits (colonne
   « non réalisée » (véhicule absent, clé indisponible) avec une photo de
   l'emplacement. Un passage pour rien n'est pas facturé ;
 - partout : import de la flotte, équipe et accès, et **factures** EasyStock
-  (PDF, HT, TTC, payée / à payer), visibles des seuls admins de tout l'espace.
+  (PDF, HT, TTC, payée / à payer), visibles des seuls admins de tout l'espace ;
+- partout : **documents** du client déposés par EasyStock (contrat signé,
+  avenant, PV de remise de clés, règlement du site, attestation d'assurance,
+  autre), visibles des seuls admins de tout l'espace. Le client ne dépose pas ;
+  un document déposé reste (pour corriger, on en dépose un nouveau).
 
 Charte : maquette orange du 13/12/2026.
 
@@ -29,7 +33,8 @@ Un opérateur EasyStock (table `operateurs`) n'est membre d'aucun espace : à la
 connexion, il arrive sur l'atelier (`#/atelier`), pensé pour le téléphone. Il
 voit les demandes de tous les espaces et le nom des espaces, rien d'autre (ni
 véhicules, ni contrôles, ni cartes grises : la plaque est recopiée dans la
-demande). Il dépose les factures et les marque payées, à la main. On n'ajoute un
+demande). Il dépose les factures et les marque payées, à la main, et dépose les
+documents des clients (`#/atelier-documents`). On n'ajoute un
 opérateur qu'en service_role, depuis l'éditeur SQL de Supabase :
 
     insert into operateurs (user_id, nom)
@@ -45,7 +50,8 @@ Un espace par client. Le cloisonnement est **dans la base**, pas dans le site :
   vérifient le rôle (admin, gestionnaire, lecture seule) et le périmètre ;
 - fichiers : `<espace>/<véhicule>/<fichier>`, même règle que les tables ;
   photos de préparation sous `<espace>/<véhicule>/preparations/<préparation>/`,
-  déposées par l'opérateur seul ; factures sous `<espace>/factures/`.
+  déposées par l'opérateur seul ; factures sous `<espace>/factures/` et
+  documents sous `<espace>/documents/`, déposés par l'opérateur seul.
 
 `supabase/tests/` le vérifie sur un Postgres local : `supabase/tests/lancer.sh`.
 

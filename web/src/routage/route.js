@@ -1,8 +1,8 @@
 // Navigation par l'ancre de l'adresse : #/page ou #/page/identifiant.
 // La première page de chaque liste est celle par défaut.
 export const PAGES = ["accueil", "controles", "dossiers", "vehicules", "vehicule", "preparations",
-  "preparation", "factures", "import", "equipe"];
-export const PAGES_ATELIER = ["atelier", "atelier-preparation", "atelier-factures"];
+  "preparation", "factures", "documents", "import", "equipe"];
+export const PAGES_ATELIER = ["atelier", "atelier-preparation", "atelier-factures", "atelier-documents"];
 
 export function lireRoute(ancre, pages = PAGES) {
   const [page, id] = ancre.replace(/^#\/?/, "").split("/");

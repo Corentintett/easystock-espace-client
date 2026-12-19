@@ -45,6 +45,15 @@ function deposerFacture(tables) {
   };
 }
 
+function deposerDocument(tables, maintenant) {
+  return ({ p_espace, p_type, p_titre, p_date, p_chemin }) => {
+    const id = `document-${tables.documents.length + 1}`;
+    tables.documents.unshift({ id, espace_id: p_espace, type: p_type, titre: p_titre.trim(), date_document: p_date, chemin: p_chemin,
+      deposee_le: maintenant(), deposee_par: "Corentin", espace: { nom: trouver(tables.espaces, p_espace).nom } });
+    return id;
+  };
+}
+
 export function actionsDemo(tables, maintenant = () => new Date().toISOString()) {
   const passer = changer(tables, maintenant);
   const clore = (statut, autres = () => ({})) => passer(statut, (args, le) => ({ cloturee_le: le, operateur: "Corentin", ...autres(args) }));
@@ -58,6 +67,7 @@ export function actionsDemo(tables, maintenant = () => new Date().toISOString())
     preparation_constater_absence: clore("non_realisee", ({ p_motif, p_note }) => ({ motif_non_realisation: p_motif, motif: p_note || null })),
     preparation_photo_ajouter: ajouterPhoto(tables, maintenant),
     facture_deposer: deposerFacture(tables),
+    document_deposer: deposerDocument(tables, maintenant),
     facture_marquer_payee: ({ p_facture, p_payee_le }) => { Object.assign(trouver(tables.factures, p_facture), { statut: "payee", payee_le: p_payee_le }); return null; },
   };
 }

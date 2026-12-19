@@ -31,7 +31,7 @@ export async function lirePreparationsFaites(supabase, espaceId) {
     .eq("espace_id", espaceId).eq("statut", "faite").order("cloturee_le", { ascending: false }));
 }
 
-const estPdf = (fichier) => fichier.type === "application/pdf" || /\.pdf$/i.test(fichier.name);
+export const estPdf = (fichier) => fichier.type === "application/pdf" || /\.pdf$/i.test(fichier.name);
 
 export async function deposerFacture(supabase, saisie, horodatage = () => String(Date.now())) {
   const { espaceId, numero, emiseLe, montantHt, montantTtc, fichier, preparations } = saisie;

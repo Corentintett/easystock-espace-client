@@ -1,6 +1,7 @@
 // Jeu de données fictif de la démo (loueur, personnes et plaques inventés).
 import { creerPreparationsDemo } from "./preparationsDemo.js";
 import { actionsDemo } from "./actionsDemo.js";
+import { creerDocumentsDemo } from "./documentsDemo.js";
 
 const E = "espace-demo";
 const espace = { id: E, nom: "Loueur Démo SAS", services: ["controle_siv", "preparation"] };
@@ -65,6 +66,6 @@ export const JEU_DEMO = { tables: { membres: MEMBRES, vehicules: VEHICULES, aler
 // Un jeu neuf à chaque ouverture : les actions de la démo le modifient en mémoire.
 export function creerJeuDemo(maintenant = new Date()) {
   const copie = Object.fromEntries(Object.entries(JEU_DEMO.tables).map(([nom, lignes]) => [nom, lignes.map((l) => ({ ...l }))]));
-  const tables = { ...copie, ...creerPreparationsDemo(maintenant) };
+  const tables = { ...copie, ...creerPreparationsDemo(maintenant), documents: creerDocumentsDemo(maintenant) };
   return { tables, rpc: { ...JEU_DEMO.rpc, ...actionsDemo(tables) } };
 }

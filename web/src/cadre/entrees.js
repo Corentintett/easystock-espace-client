@@ -11,6 +11,7 @@ const ENTREES = [
   { page: "preparations", libelle: "Préparations", roles: TOUS, services: ["preparation"], aussi: ["preparation"] },
   { page: "vehicules", libelle: "Véhicules", roles: TOUS, services: PARTOUT, aussi: ["vehicule"] },
   { page: "factures", libelle: "Factures", roles: ["admin"], services: PARTOUT, toutEspace: true },
+  { page: "documents", libelle: "Documents", roles: ["admin"], services: PARTOUT, toutEspace: true },
   { page: "import", libelle: "Importer flotte et CG", roles: ["admin", "gestionnaire"], services: PARTOUT },
   { page: "equipe", libelle: "Équipe et accès", roles: ["admin"], services: PARTOUT },
 ];

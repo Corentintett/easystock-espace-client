@@ -3,7 +3,7 @@ import { actionsDemo } from "./actionsDemo.js";
 
 const tables = () => ({
   vehicules: [{ id: "v1", espace_id: "e1", plaque: "GA-123-AB", modele: "Clio" }], espaces: [{ id: "e1", nom: "Loueur Démo" }],
-  preparations: [], preparation_photos: [], factures: [], facture_preparations: [],
+  preparations: [], preparation_photos: [], factures: [], facture_preparations: [], documents: [],
 });
 const maintenant = () => "2026-12-18T10:00:00.000Z";
 
@@ -37,5 +37,12 @@ describe("actionsDemo", () => {
     expect(t.factures[0]).toMatchObject({ numero: "F-1", statut: "payee", preparations: [{ preparation_id: "p1" }] });
     expect(t.preparations[0].factures).toEqual([{ facture_id: id }]);
     expect(t.facture_preparations[0].facture.numero).toBe("F-1");
+  });
+  it("dépose un document dans l'espace d'un client", () => {
+    const t = tables();
+    const id = actionsDemo(t, maintenant).document_deposer({ p_espace: "e1", p_type: "contrat", p_titre: " Contrat signé ",
+      p_date: "2026-12-18", p_chemin: "e1/documents/c.pdf" });
+    expect(t.documents[0]).toMatchObject({ id, type: "contrat", titre: "Contrat signé", deposee_le: maintenant(),
+      deposee_par: "Corentin", espace: { nom: "Loueur Démo" } });
   });
 });

@@ -1,7 +1,8 @@
+import ChampPdf from "../commun/ChampPdf.jsx";
 import { TYPES_DOCUMENT, typeDocument } from "../documents/documents.js";
 
 export default function ChampsDocument({ espaces, saisie, changer, choisirFichier }) {
-  return (
+  return (<>
     <div className="filtres">
       <label>Espace client<select value={saisie.espaceId} onChange={changer("espaceId")}>
         <option value="">Choisir…</option>
@@ -12,7 +13,7 @@ export default function ChampsDocument({ espaces, saisie, changer, choisirFichie
       </select></label>
       <label>Titre<input value={saisie.titre} onChange={changer("titre")} placeholder="Contrat 2026-004 signé" /></label>
       <label>Date<input type="date" value={saisie.dateDocument} onChange={changer("dateDocument")} /></label>
-      <label>PDF<input type="file" accept="application/pdf,.pdf" onChange={choisirFichier} /></label>
     </div>
-  );
+    <ChampPdf fichier={saisie.fichier} onChange={choisirFichier} />
+  </>);
 }

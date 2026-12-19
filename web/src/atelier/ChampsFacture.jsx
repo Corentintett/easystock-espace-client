@@ -1,5 +1,6 @@
+import ChampPdf from "../commun/ChampPdf.jsx";
 export default function ChampsFacture({ espaces, saisie, changer, choisirFichier }) {
-  return (
+  return (<>
     <div className="filtres">
       <label>Espace client<select value={saisie.espaceId} onChange={changer("espaceId")}>
         <option value="">Choisir…</option>
@@ -9,7 +10,7 @@ export default function ChampsFacture({ espaces, saisie, changer, choisirFichier
       <label>Date<input type="date" value={saisie.emiseLe} onChange={changer("emiseLe")} /></label>
       <label>Montant HT (€)<input type="number" min="0.01" step="0.01" inputMode="decimal" value={saisie.montantHt} onChange={changer("montantHt")} /></label>
       <label>Montant TTC (€)<input type="number" min="0.01" step="0.01" inputMode="decimal" value={saisie.montantTtc} onChange={changer("montantTtc")} /></label>
-      <label>PDF<input type="file" accept="application/pdf,.pdf" onChange={choisirFichier} /></label>
     </div>
-  );
+    <ChampPdf fichier={saisie.fichier} onChange={choisirFichier} />
+  </>);
 }

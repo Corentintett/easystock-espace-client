@@ -13,7 +13,7 @@ describe("GrilleTarifaire", () => {
   it("donne les conditions et ce qui est inclus", () => {
     render(<GrilleTarifaire />);
     expect(screen.getByText(/minimum de 49,00 € HT par mois/i)).toBeInTheDocument();
-    expect(screen.getByText(/résiliable au mois/)).toBeInTheDocument();
+    expect(screen.getByText(/Engagement de 6 mois/)).toBeInTheDocument();
     expect(screen.getByText(/2,00 € HT le certificat/)).toBeInTheDocument();
     expect(screen.getByText("Certificats archivés")).toBeInTheDocument();
   });

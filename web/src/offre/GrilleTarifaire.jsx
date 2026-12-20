@@ -16,7 +16,7 @@ export default function GrilleTarifaire() {
         </tbody>
       </table></div>
       <ul className="discret">
-        <li>Minimum de {euros(MINIMUM_MENSUEL)} HT par mois. Sans engagement, résiliable au mois.</li>
+        <li>Minimum de {euros(MINIMUM_MENSUEL)} HT par mois. Engagement de 6 mois.</li>
         <li>Contrôle ponctuel, hors abonnement (avant un achat ou une restitution) : {euros(CONTROLE_PONCTUEL)} HT le certificat.</li>
       </ul>
       <h3>Inclus</h3>

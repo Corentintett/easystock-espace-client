@@ -13,8 +13,7 @@ h2 { margin: 0; font-size: 20px; }
 .nav .espace b { display: block; color: #1c1c1a; font-size: 15px; letter-spacing: 0; text-transform: none; }
 .nav .pied { margin-top: auto; padding: 16px 8px 0; border-top: 1px solid #c45a3b; font-size: 13px; }
 .logo { display: flex; align-items: center; gap: 12px; padding: 0 8px 24px; font-size: 22px; }
-.logo i { display: block; width: 7px; height: 28px; background: #1c1c1a; }
-.logo i + i { background: #fbfaf8; transform: rotate(16deg); margin-left: -8px; }
+.logo-nom { font-weight: 400; letter-spacing: -0.5px; }
 main { flex: 999 1 640px; min-width: 0; padding: 36px 44px 56px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px; max-width: 1200px; }
 .entete { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: flex-end; }
 .surtitre { color: #5c5b57; font-size: 15px; }

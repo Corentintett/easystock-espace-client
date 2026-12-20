@@ -14,12 +14,18 @@ const ENTREES = [
   { page: "documents", libelle: "Documents", roles: ["admin"], services: PARTOUT, toutEspace: true },
   { page: "import", libelle: "Importer flotte et CG", roles: ["admin", "gestionnaire"], services: PARTOUT },
   { page: "equipe", libelle: "Équipe et accès", roles: ["admin"], services: PARTOUT },
+  { page: "offre-controle", libelle: "Contrôle des cartes grises", badge: "En plus", roles: TOUS, sansService: "controle_siv" },
 ];
+
+// Une entrée d'offre (sansService) ne se montre qu'aux espaces qui n'ont pas ce service.
+const servicePermis = (e, services) => (e.sansService
+  ? !services.includes(e.sansService)
+  : e.services.some((s) => services.includes(s)));
 
 export function entreesVisibles(membre) {
   const services = membre.espace.services ?? SIV;
   return ENTREES.filter((e) => e.roles.includes(membre.role)
-    && e.services.some((s) => services.includes(s))
+    && servicePermis(e, services)
     && (!e.toutEspace || !membre.perimetre));
 }
 

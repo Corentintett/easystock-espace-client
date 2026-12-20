@@ -8,7 +8,9 @@ export default function Menu({ membre, entrees, page, onDeconnexion }) {
       <Logo />
       <div className="espace">Espace de<b>{membre.espace.nom}</b></div>
       {entrees.map((e) => (
-        <a key={e.page} href={lien(e.page)} className={e.page === page || e.aussi?.includes(page) ? "actif" : undefined}>{e.libelle}</a>
+        <a key={e.page} href={lien(e.page)} className={e.page === page || e.aussi?.includes(page) ? "actif" : undefined}>
+          {e.libelle}{e.badge && <span className="badge">{e.badge}</span>}
+        </a>
       ))}
       <div className="pied">
         {membre.nom} · {libelleRole(membre.role).libelle.toLowerCase()}

@@ -2,6 +2,7 @@ import { useState } from "react";
 import DepotFlotte from "./DepotFlotte.jsx";
 import DepotCartesGrises from "./DepotCartesGrises.jsx";
 import EtatParc from "./EtatParc.jsx";
+import { aLeControleSiv, EncartOffreSiv } from "../offre/index.js";
 
 export default function Import({ contexte }) {
   const { supabase, espaceId, membre } = contexte;
@@ -14,7 +15,9 @@ export default function Import({ contexte }) {
     </header>
     <div className="grille-large">
       <DepotFlotte supabase={supabase} espaceId={espaceId} peutImporter={membre.role === "admin"} onImporte={rafraichir} />
-      <DepotCartesGrises supabase={supabase} espaceId={espaceId} onDepose={rafraichir} />
+      {aLeControleSiv(membre.espace)
+        ? <DepotCartesGrises supabase={supabase} espaceId={espaceId} onDepose={rafraichir} />
+        : <EncartOffreSiv />}
     </div>
     <EtatParc supabase={supabase} espaceId={espaceId} peutDeposer={membre.role !== "lecture"} version={version} />
   </>);

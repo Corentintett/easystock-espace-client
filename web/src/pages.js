@@ -10,11 +10,12 @@ import Preparations from "./preparations/Preparations.jsx";
 import Preparation from "./preparations/Preparation.jsx";
 import Factures from "./factures/Factures.jsx";
 import Documents from "./documents/Documents.jsx";
+import { OffreSiv } from "./offre/index.js";
 
 export const PAGES_COMPOSANTS = {
   accueil: Accueil, controles: Controles, dossiers: Dossiers, vehicules: Vehicules,
   vehicule: Vehicule, preparations: Preparations, preparation: Preparation, factures: Factures, documents: Documents,
-  import: Import, equipe: Equipe,
+  import: Import, equipe: Equipe, "offre-controle": OffreSiv,
 };
 
 export function composantDe(page) {

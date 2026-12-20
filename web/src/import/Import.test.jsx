@@ -14,6 +14,8 @@ describe("Import", () => {
     expect(await screen.findByText("HF-230-LP")).toBeInTheDocument();
     expect(screen.getByText("À corriger : 2")).toBeInTheDocument();
     expect(screen.getByText("Déposer le fichier ici")).toBeInTheDocument();
+    expect(screen.getByText("Déposer les cartes grises")).toBeInTheDocument();
+    expect(screen.queryByText("Découvrir l'offre")).toBeNull();
   });
   it("dépose la carte grise d'une ligne", async () => {
     const supabase = sb();
@@ -27,5 +29,12 @@ describe("Import", () => {
   it("tient quand toutes les cartes grises sont prêtes", async () => {
     render(<Import contexte={{ supabase: fauxSupabase({ rpc: { espace_synthese: {} } }), espaceId: "e1", membre: { role: "lecture" } }} />);
     expect(await screen.findByText("Toutes les cartes grises sont prêtes.")).toBeInTheDocument();
+  });
+  it("remplace le dépôt des cartes grises par l'offre dans un espace sans contrôle SIV", async () => {
+    const membre = { role: "admin", espace: { nom: "Mondaycar", services: ["preparation"] } };
+    render(<Import contexte={{ supabase: sb(), espaceId: "e1", membre }} />);
+    await screen.findByText("HF-230-LP");
+    expect(screen.queryByText("Déposer les cartes grises")).toBeNull();
+    expect(screen.getByRole("link", { name: "Découvrir l'offre" })).toHaveAttribute("href", "#/offre-controle");
   });
 });

@@ -16,7 +16,13 @@ Site où chaque client d'EasyStock suit les services qu'il a souscrits (colonne
 - partout : **documents** du client déposés par EasyStock (contrat signé,
   avenant, PV de remise de clés, règlement du site, attestation d'assurance,
   autre), visibles des seuls admins de tout l'espace. Le client ne dépose pas ;
-  un document déposé reste (pour corriger, on en dépose un nouveau).
+  un document déposé reste (pour corriger, on en dépose un nouveau) ;
+- **offre du contrôle des cartes grises** : un espace sans `controle_siv` voit
+  une entrée « Contrôle des cartes grises » (badge « En plus ») qui mène à la
+  présentation, la grille tarifaire et une estimation ; « Je suis intéressé »
+  ouvre un mail à EasyStock. Sur la page Import, le dépôt des cartes grises est
+  remplacé par un encart vers cette offre. La grille est dans
+  `web/src/offre/grille.js`.
 
 Charte : maquette orange du 13/12/2026.
 
@@ -60,7 +66,8 @@ Un espace par client. Le cloisonnement est **dans la base**, pas dans le site :
     cd web && npm install
     npm test          # tests du site
     npm run demo      # le site sur des données fictives, sans base
-                      # (?vue=atelier : la démo côté EasyStock)
+                      # (?vue=atelier : la démo côté EasyStock ;
+                      #  ?services=preparation : un espace sans contrôle SIV)
 
 Avec une vraie base : `web/.env.local` avec `VITE_SUPABASE_URL` et
 `VITE_SUPABASE_ANON_KEY` (clé anon uniquement), puis `npm run dev`.

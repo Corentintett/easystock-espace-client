@@ -30,4 +30,10 @@ describe("Menu", () => {
     fireEvent.click(screen.getByText("Se déconnecter"));
     expect(onDeconnexion).toHaveBeenCalled();
   });
+  it("marque l'offre du contrôle des cartes grises d'un badge « En plus »", () => {
+    afficher(membre("lecture", ["preparation"]));
+    const offre = screen.getByRole("link", { name: /Contrôle des cartes grises/ });
+    expect(offre).toHaveAttribute("href", "#/offre-controle");
+    expect(offre).toHaveTextContent("En plus");
+  });
 });

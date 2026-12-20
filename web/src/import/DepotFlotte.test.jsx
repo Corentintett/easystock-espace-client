@@ -22,4 +22,15 @@ describe("DepotFlotte", () => {
     render(<DepotFlotte supabase={fauxSupabase()} espaceId="e1" peutImporter={false} />);
     expect(screen.getByText(/Seul un admin/)).toBeInTheDocument();
   });
+  it("numérote l'étape et parle du parc surveillé avec le contrôle SIV", () => {
+    render(<DepotFlotte supabase={fauxSupabase()} espaceId="e1" peutImporter={false} />);
+    expect(screen.getByText("1")).toBeInTheDocument();
+    expect(screen.getByText(/sort du parc surveillé/)).toBeInTheDocument();
+  });
+  it("sans contrôle SIV, ne numérote pas et ne parle pas de surveillance", () => {
+    render(<DepotFlotte supabase={fauxSupabase()} espaceId="e1" peutImporter={false} avecSiv={false} />);
+    expect(screen.queryByText("1")).toBeNull();
+    expect(screen.queryByText(/surveillé/)).toBeNull();
+    expect(screen.getByText(/sort de votre parc/)).toBeInTheDocument();
+  });
 });

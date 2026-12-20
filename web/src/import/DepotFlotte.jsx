@@ -4,13 +4,13 @@ import { pluriel } from "../commun/formats.js";
 import useLectureFlotte from "./useLectureFlotte.js";
 import BilanImport from "./BilanImport.jsx";
 
-export default function DepotFlotte({ supabase, espaceId, peutImporter, onImporte, lire }) {
+export default function DepotFlotte({ supabase, espaceId, peutImporter, onImporte, lire, avecSiv = true }) {
   const { apercu, erreur, choisir } = useLectureFlotte(lire);
   const [envoi, envoyer] = useAction(() => importerFlotte(supabase, espaceId, apercu.lignes), onImporte);
   return (
     <section className="carte">
-      <div className="filtres"><span className="pastille ton-orange">1</span><h2>La liste des véhicules</h2></div>
-      <p className="discret">Un fichier Excel ou CSV avec au minimum l'immatriculation. Le fichier fait foi : un véhicule absent du fichier sort du parc surveillé.</p>
+      <div className="filtres">{avecSiv && <span className="pastille ton-orange">1</span>}<h2>La liste des véhicules</h2></div>
+      <p className="discret">Un fichier Excel ou CSV avec au minimum l'immatriculation. Le fichier fait foi : un véhicule absent du fichier sort {avecSiv ? "du parc surveillé" : "de votre parc"}.</p>
       {!peutImporter && <p className="discret">Seul un admin de votre espace peut importer la flotte.</p>}
       {peutImporter && <label className="carte depot"><b>Déposer le fichier ici</b><span className="discret">ou cliquer pour choisir · .xlsx, .csv</span>
         <input type="file" accept=".xlsx,.xls,.csv" onChange={(e) => choisir(e.target.files[0])} /></label>}

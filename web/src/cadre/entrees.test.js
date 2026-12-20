@@ -29,6 +29,11 @@ describe("offre du contrôle des cartes grises", () => {
       expect(offre).toMatchObject({ libelle: "Contrôle des cartes grises", badge: "En plus" });
     }
   });
+  it("nomme l'import « Importer la flotte » dans un espace sans contrôle SIV", () => {
+    const libelle = (m) => entreesVisibles(m).find((e) => e.page === "import").libelle;
+    expect(libelle(membre("admin", ["preparation"]))).toBe("Importer la flotte");
+    expect(libelle(membre("admin", ["controle_siv", "preparation"]))).toBe("Importer flotte et CG");
+  });
   it("ne la montre pas à un espace qui a déjà le contrôle SIV", () => {
     expect(pages(membre("admin", ["controle_siv", "preparation"]))).not.toContain("offre-controle");
     expect(pages(membre("admin", undefined))).not.toContain("offre-controle");

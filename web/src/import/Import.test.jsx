@@ -16,6 +16,7 @@ describe("Import", () => {
     expect(screen.getByText("Déposer le fichier ici")).toBeInTheDocument();
     expect(screen.getByText("Déposer les cartes grises")).toBeInTheDocument();
     expect(screen.queryByText("Découvrir l'offre")).toBeNull();
+    expect(screen.getByRole("heading", { level: 1, name: "Votre flotte et vos cartes grises" })).toBeInTheDocument();
   });
   it("dépose la carte grise d'une ligne", async () => {
     const supabase = sb();
@@ -30,11 +31,15 @@ describe("Import", () => {
     render(<Import contexte={{ supabase: fauxSupabase({ rpc: { espace_synthese: {} } }), espaceId: "e1", membre: { role: "lecture" } }} />);
     expect(await screen.findByText("Toutes les cartes grises sont prêtes.")).toBeInTheDocument();
   });
-  it("remplace le dépôt des cartes grises par l'offre dans un espace sans contrôle SIV", async () => {
+  it("sans contrôle SIV, ne parle que de la flotte et renvoie vers l'offre", async () => {
     const membre = { role: "admin", espace: { nom: "Mondaycar", services: ["preparation"] } };
     render(<Import contexte={{ supabase: sb(), espaceId: "e1", membre }} />);
-    await screen.findByText("HF-230-LP");
+    expect(screen.getByRole("heading", { level: 1, name: "Votre flotte" })).toBeInTheDocument();
+    expect(screen.queryByText(/passage de nuit/)).toBeNull();
     expect(screen.queryByText("Déposer les cartes grises")).toBeNull();
     expect(screen.getByRole("link", { name: "Découvrir l'offre" })).toHaveAttribute("href", "#/offre-controle");
+    await new Promise((r) => setTimeout(r, 0));
+    expect(screen.queryByText("État du parc")).toBeNull();
+    expect(screen.queryByText("HF-230-LP")).toBeNull();
   });
 });

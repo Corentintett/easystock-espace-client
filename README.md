@@ -22,7 +22,9 @@ Site où chaque client d'EasyStock suit les services qu'il a souscrits (colonne
   présentation, la grille tarifaire et une estimation ; « Je suis intéressé »
   ouvre un mail à EasyStock. Sur la page Import, le dépôt des cartes grises est
   remplacé par un encart vers cette offre ; la page ne parle que de la flotte
-  (menu « Importer la flotte », pas d'état des cartes grises). La grille est dans
+  (menu « Importer la flotte », pas d'état des cartes grises). La liste des
+  véhicules n'a pas de colonne « Carte grise », et la fiche d'un véhicule
+  montre son identité et l'offre, sans rien du SIV. La grille est dans
   `web/src/offre/grille.js`.
 
 Charte : maquette orange du 13/12/2026.
@@ -82,5 +84,3 @@ Avec une vraie base : `web/.env.local` avec `VITE_SUPABASE_URL` et
 - Règles d'attribution automatique des alertes, archives zip, export des dossiers.
 - Préparations : prix non fixés (le contrat 2026-004 les renvoie à Easymove ;
   avenant à faire pour qu'EasyStock les vende) ; aucune notification par mail.
-- Espace sans contrôle SIV : la fiche véhicule montre encore les éléments SIV
-  (carte grise, prochain contrôle).

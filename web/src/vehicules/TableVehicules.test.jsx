@@ -11,4 +11,13 @@ describe("TableVehicules", () => {
     render(<TableVehicules vehicules={[]} />);
     expect(screen.getByText("Aucun véhicule trouvé.")).toBeInTheDocument();
   });
+  it("montre la carte grise avec le contrôle SIV, pas sans", () => {
+    const v = [{ id: "v", plaque: "X", carte_grise_etat: "manquante" }];
+    const { unmount } = render(<TableVehicules vehicules={v} />);
+    expect(screen.getByRole("columnheader", { name: "Carte grise" })).toBeInTheDocument();
+    unmount();
+    render(<TableVehicules vehicules={v} avecSiv={false} />);
+    expect(screen.queryByRole("columnheader", { name: "Carte grise" })).toBeNull();
+    expect(screen.getAllByRole("cell")).toHaveLength(4);
+  });
 });

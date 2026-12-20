@@ -16,6 +16,7 @@ describe("Vehicule", () => {
     expect(await screen.findByRole("heading", { name: "FX-482-KL" })).toBeInTheDocument();
     expect(screen.getByText("Traitement")).toBeInTheDocument();
     expect(screen.getByText("Alerte ouverte")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Retour aux dossiers" })).toBeInTheDocument();
   });
   it("cache les actions à la lecture seule", async () => {
     render(<Vehicule contexte={{ supabase: supabase(), espaceId: "e1", membre: { role: "lecture" } }} id="v1" />);
@@ -33,5 +34,14 @@ describe("Vehicule", () => {
   it("affiche l'erreur si le véhicule est hors de portée", async () => {
     render(<Vehicule contexte={{ supabase: fauxSupabase({ erreurs: { vehicules: { message: "aucune ligne" } } }), espaceId: "e1", membre: { role: "admin" } }} id="x" />);
     expect(await screen.findByRole("alert")).toHaveTextContent("aucune ligne");
+  });
+  it("sans contrôle SIV, montre la fiche simple et ramène aux véhicules", async () => {
+    const membre = { role: "admin", espace: { nom: "Mondaycar", services: ["preparation"] } };
+    render(<Vehicule contexte={{ supabase: supabase(), espaceId: "e1", membre }} id="v1" />);
+    expect(await screen.findByRole("heading", { name: "FX-482-KL" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Retour aux véhicules" })).toHaveAttribute("href", "#/vehicules");
+    expect(screen.queryByText("Revérifier au SIV")).toBeNull();
+    expect(screen.queryByText("Ce que dit le SIV")).toBeNull();
+    expect(screen.queryByText("Traitement")).toBeNull();
   });
 });

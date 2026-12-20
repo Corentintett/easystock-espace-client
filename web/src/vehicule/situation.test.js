@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { alerteCourante, comparaisonTitulaire, descriptionVehicule } from "./situation.js";
+import { alerteCourante, comparaisonTitulaire, descriptionVehicule, identiteVehicule } from "./situation.js";
 
 describe("situation du véhicule", () => {
   it("prend la première alerte non levée", () => {
@@ -18,5 +18,16 @@ describe("situation du véhicule", () => {
     expect(descriptionVehicule({ modele: "Clio", client: "Transports Rivière", date_premiere_immatriculation: "2023-03-14" }))
       .toBe("Clio · 1re immatriculation 14/03/2023 · client Transports Rivière");
     expect(descriptionVehicule({})).toBe("Modèle inconnu");
+  });
+});
+
+describe("identiteVehicule", () => {
+  it("liste ce qu'on sait du véhicule, dates à la française", () => {
+    expect(identiteVehicule({ modele: "Clio", client: "Rivière", date_premiere_immatriculation: "2024-03-02" })).toEqual([
+      ["Modèle", "Clio"], ["Client", "Rivière"], ["Agence", "—"], ["1re immatriculation", "02/03/2024"],
+    ]);
+  });
+  it("ajoute la sortie du parc quand il y en a une", () => {
+    expect(identiteVehicule({ sorti_le: "2026-12-01" }).at(-1)).toEqual(["Sorti du parc le", "01/12/2026"]);
   });
 });

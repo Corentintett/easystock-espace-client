@@ -11,6 +11,7 @@ describe("Factures", () => {
     render(<Factures contexte={contexte({ role: "admin", perimetre: null }, fauxSupabase({ tables: { factures: [facture] } }))} />);
     expect(await screen.findByText("F-2026-001")).toBeInTheDocument();
     expect(screen.getByText("Reste à payer : 120,00 € TTC")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Payer par virement" })).toBeInTheDocument();
   });
   it("ouvre le PDF par un lien signé", async () => {
     const ouvrir = vi.spyOn(window, "open").mockReturnValue(null);

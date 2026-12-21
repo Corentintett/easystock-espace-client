@@ -27,4 +27,8 @@ describe("LigneFactureAtelier", () => {
     fireEvent.click(screen.getByText("Marquer payée"));
     expect(await screen.findByRole("alert")).toHaveTextContent("équipe EasyStock");
   });
+  it("propose de coller le lien de paiement d'une facture à payer, pas d'une payée", () => {
+    dansUnTableau(<LigneFactureAtelier supabase={fauxSupabase()} facture={facture} onPayee={vi.fn()} />);
+    expect(screen.getByLabelText("Lien de paiement Stripe")).toBeInTheDocument();
+  });
 });

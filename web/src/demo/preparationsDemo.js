@@ -42,6 +42,7 @@ function factures(m) {
     id, espace_id: E, numero, emise_le: jourDecale(m, jours), montant_ht: ht, montant_ttc: Math.round(ht * 120) / 100,
     statut, payee_le: statut === "payee" ? jourDecale(m, jours + 3) : null, chemin: `${E}/factures/${numero}.pdf`,
     espace: nomEspace(E), preparations: preparations.map((preparation_id) => ({ preparation_id })),
+    lien_paiement: statut === "a_payer" ? "https://buy.stripe.com/test_demo" : null,
   });
   return [facture("f1", "F-DEMO-001", -17, 1000, "payee", []), facture("f2", "F-DEMO-002", -1, 90, "a_payer", ["d4"])];
 }

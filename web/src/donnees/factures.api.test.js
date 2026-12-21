@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { fauxSupabase } from "../test/fauxSupabase.js";
-import { lireFactures, lireToutesFactures, lireEspaces, lirePreparationsFaites, deposerFacture, marquerPayee, FichierNonPdf, estPdf } from "./factures.api.js";
+import { lireFactures, lireToutesFactures, lireEspaces, lirePreparationsFaites, deposerFacture, marquerPayee, poserLienPaiement, FichierNonPdf, LienPaiementInvalide, estPdf } from "./factures.api.js";
 
 const saisie = { espaceId: "e1", numero: "F 2026/001", emiseLe: "2026-12-18", montantHt: "100", montantTtc: "120", preparations: ["p1"] };
 
@@ -48,5 +48,28 @@ describe("factures.api — dépôt", () => {
     const sb = fauxSupabase();
     await marquerPayee(sb, "f1", "2026-12-18");
     expect(sb.appels[0]).toEqual({ rpc: "facture_marquer_payee", args: { p_facture: "f1", p_payee_le: "2026-12-18" } });
+  });
+});
+
+describe("factures.api — lien de paiement", () => {
+  it("lit le lien de paiement avec la facture", async () => {
+    const sb = fauxSupabase({ tables: { factures: [] } });
+    await lireFactures(sb, "e1");
+    expect(sb.appels[0].chaine.appels[0][1]).toContain("lien_paiement");
+  });
+  it("pose un lien Stripe, sans les espaces autour", async () => {
+    const sb = fauxSupabase();
+    await poserLienPaiement(sb, "f1", " https://buy.stripe.com/test_1 ");
+    expect(sb.appels[0]).toEqual({ rpc: "facture_poser_lien", args: { p_facture: "f1", p_lien: "https://buy.stripe.com/test_1" } });
+  });
+  it("retire le lien quand le champ est vide", async () => {
+    const sb = fauxSupabase();
+    await poserLienPaiement(sb, "f1", "  ");
+    expect(sb.appels[0].args).toEqual({ p_facture: "f1", p_lien: null });
+  });
+  it("refuse un lien qui n'est pas une page Stripe, sans rien envoyer", async () => {
+    const sb = fauxSupabase();
+    await expect(poserLienPaiement(sb, "f1", "https://pirate.fr/payer")).rejects.toThrow(LienPaiementInvalide);
+    expect(sb.appels).toHaveLength(0);
   });
 });

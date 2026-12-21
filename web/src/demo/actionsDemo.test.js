@@ -33,6 +33,8 @@ describe("actionsDemo", () => {
     t.preparations.push({ id: "p1", statut: "faite", factures: [] });
     const a = actionsDemo(t, maintenant);
     const id = a.facture_deposer({ p_espace: "e1", p_numero: "F-1", p_emise_le: "2026-12-18", p_montant_ht: 100, p_montant_ttc: 120, p_chemin: "e1/factures/f.pdf", p_preparations: ["p1"] });
+    a.facture_poser_lien({ p_facture: id, p_lien: "https://buy.stripe.com/test_1" });
+    expect(t.factures[0].lien_paiement).toBe("https://buy.stripe.com/test_1");
     a.facture_marquer_payee({ p_facture: id, p_payee_le: "2026-12-18" });
     expect(t.factures[0]).toMatchObject({ numero: "F-1", statut: "payee", preparations: [{ preparation_id: "p1" }] });
     expect(t.preparations[0].factures).toEqual([{ facture_id: id }]);

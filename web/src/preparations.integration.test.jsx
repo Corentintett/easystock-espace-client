@@ -2,7 +2,7 @@
 // valider, facturer) → rapport photo et facture côté client. Jeu de démo figé,
 // partagé entre la session du client et celle de l'opérateur.
 import { describe, expect, it } from "vitest";
-import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import App from "./App.jsx";
 import { clientDemo } from "./demo/clientDemo.js";
 import { creerJeuDemo } from "./demo/jeuDemo.js";
@@ -53,6 +53,10 @@ async function facturerCoteAtelier() {
   fireEvent.click(await screen.findByLabelText(/HF-230-LP/));
   fireEvent.click(screen.getByText("Déposer la facture"));
   expect(await screen.findByText("Facture déposée.")).toBeInTheDocument();
+  const ligne = within((await screen.findByText("F-TEST-1")).closest("tr"));
+  fireEvent.change(ligne.getByLabelText("Lien de paiement Stripe"), { target: { value: "https://buy.stripe.com/test_F1" } });
+  fireEvent.click(ligne.getByText("Enregistrer le lien"));
+  await waitFor(() => expect(jeu.tables.factures[0].lien_paiement).toBe("https://buy.stripe.com/test_F1"));
 }
 
 describe("Préparation, de la demande au rapport facturé", () => {
@@ -68,6 +72,7 @@ describe("Préparation, de la demande au rapport facturé", () => {
     expect(await screen.findByAltText("Compteur")).toBeInTheDocument();
     expect(screen.getByText("Facture F-TEST-1")).toBeInTheDocument();
     aller("#/factures");
-    expect(await screen.findByText("F-TEST-1")).toBeInTheDocument();
+    const facture = within((await screen.findByText("F-TEST-1")).closest("tr"));
+    expect(facture.getByRole("link", { name: "Payer" })).toHaveAttribute("href", "https://buy.stripe.com/test_F1");
   });
 });

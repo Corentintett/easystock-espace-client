@@ -21,3 +21,9 @@ export function facturables(preparations) {
 export function peutVoirFactures(membre) {
   return membre.role === "admin" && !membre.perimetre;
 }
+
+// Le lien de paiement est une page Stripe en https : jamais un autre site.
+const PAGE_STRIPE = /^https:\/\/(buy|invoice|checkout)\.stripe\.com\/\S+$/;
+export const lienStripeValide = (lien) => PAGE_STRIPE.test(String(lien ?? "").trim());
+
+export const peutPayer = (f) => f.statut === "a_payer" && lienStripeValide(f.lien_paiement);

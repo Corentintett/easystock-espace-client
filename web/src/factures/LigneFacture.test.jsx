@@ -19,4 +19,15 @@ describe("LigneFacture", () => {
     fireEvent.click(screen.getByText("Télécharger le PDF"));
     expect(onTelecharger).toHaveBeenCalledWith("e1/factures/f.pdf");
   });
+  it("ouvre la page de paiement Stripe d'une facture à payer", () => {
+    const aPayer = { ...facture, statut: "a_payer", payee_le: null, lien_paiement: "https://buy.stripe.com/test_1" };
+    dansUnTableau(<LigneFacture facture={aPayer} onTelecharger={vi.fn()} />);
+    const payer = screen.getByRole("link", { name: "Payer" });
+    expect(payer).toHaveAttribute("href", "https://buy.stripe.com/test_1");
+    expect(payer).toHaveAttribute("rel", "noopener noreferrer");
+  });
+  it("ne propose pas de payer sans lien, ni une facture payée", () => {
+    dansUnTableau(<LigneFacture facture={{ ...facture, lien_paiement: "https://buy.stripe.com/test_1" }} onTelecharger={vi.fn()} />);
+    expect(screen.queryByRole("link", { name: "Payer" })).toBeNull();
+  });
 });

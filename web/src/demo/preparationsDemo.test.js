@@ -15,6 +15,7 @@ describe("préparations de la démo", () => {
   it("relie la facture à payer à la préparation faite", () => {
     expect(jeu.factures.find((f) => f.statut === "a_payer").preparations).toEqual([{ preparation_id: "d4" }]);
     expect(jeu.facture_preparations[0].facture.numero).toBe("F-DEMO-002");
+    expect(jeu.factures.map((f) => f.lien_paiement)).toEqual([null, "https://buy.stripe.com/test_demo"]);
   });
   it("garde une demande à venir", () => expect(jeu.preparations[0].souhaitee_le).toBe("2026-12-19"));
 });

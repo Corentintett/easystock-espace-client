@@ -2,13 +2,21 @@
 // côté atelier. Les PDF sont rangés sous <espace>/factures/.
 import { verifier } from "./verifier.js";
 import { nomDeFichierSur } from "./actions.api.js";
+import { lienStripeValide } from "../factures/factures.js";
 
-const FACTURE = "id, espace_id, numero, emise_le, montant_ht, montant_ttc, statut, payee_le, chemin, preparations:facture_preparations(preparation_id)";
+const FACTURE = "id, espace_id, numero, emise_le, montant_ht, montant_ttc, statut, payee_le, lien_paiement, chemin, preparations:facture_preparations(preparation_id)";
 
 export class FichierNonPdf extends Error {
   constructor(nom) {
     super(`« ${nom} » n'est pas un PDF : déposez la facture au format PDF.`);
     this.name = "FichierNonPdf";
+  }
+}
+
+export class LienPaiementInvalide extends Error {
+  constructor() {
+    super("Collez un lien Stripe en https (buy.stripe.com, invoice.stripe.com ou checkout.stripe.com).");
+    this.name = "LienPaiementInvalide";
   }
 }
 
@@ -46,4 +54,11 @@ export async function deposerFacture(supabase, saisie, horodatage = () => String
 
 export async function marquerPayee(supabase, factureId, payeeLe) {
   return verifier(await supabase.rpc("facture_marquer_payee", { p_facture: factureId, p_payee_le: payeeLe }));
+}
+
+// Un champ vide retire le lien.
+export async function poserLienPaiement(supabase, factureId, saisie) {
+  const lien = saisie.trim() || null;
+  if (lien && !lienStripeValide(lien)) throw new LienPaiementInvalide();
+  return verifier(await supabase.rpc("facture_poser_lien", { p_facture: factureId, p_lien: lien }));
 }

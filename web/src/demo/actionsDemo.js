@@ -68,6 +68,7 @@ export function actionsDemo(tables, maintenant = () => new Date().toISOString())
     preparation_photo_ajouter: ajouterPhoto(tables, maintenant),
     facture_deposer: deposerFacture(tables),
     document_deposer: deposerDocument(tables, maintenant),
+    facture_poser_lien: ({ p_facture, p_lien }) => { trouver(tables.factures, p_facture).lien_paiement = p_lien; return null; },
     facture_marquer_payee: ({ p_facture, p_payee_le }) => { Object.assign(trouver(tables.factures, p_facture), { statut: "payee", payee_le: p_payee_le }); return null; },
   };
 }

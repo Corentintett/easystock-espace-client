@@ -15,7 +15,7 @@ export default function Menu({ membre, entrees, page, onDeconnexion }) {
       <div className="pied">
         {membre.nom} · {libelleRole(membre.role).libelle.toLowerCase()}
         <br />
-        <button type="button" className="lien" onClick={onDeconnexion}>Se déconnecter</button>
+        <a className="lien" href="#/mot-de-passe">Mot de passe</a> · <button type="button" className="lien" onClick={onDeconnexion}>Se déconnecter</button>
       </div>
     </nav>
   );

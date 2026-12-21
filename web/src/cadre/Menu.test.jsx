@@ -27,6 +27,7 @@ describe("Menu", () => {
   it("déconnecte", () => {
     const onDeconnexion = vi.fn();
     afficher(membre("gestionnaire"), "accueil", onDeconnexion);
+    expect(screen.getByText("Mot de passe")).toHaveAttribute("href", "#/mot-de-passe");
     fireEvent.click(screen.getByText("Se déconnecter"));
     expect(onDeconnexion).toHaveBeenCalled();
   });

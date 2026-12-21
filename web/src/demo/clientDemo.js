@@ -9,11 +9,13 @@ const garderLocal = (fichier) => (typeof URL.createObjectURL === "function" ? UR
 
 export function clientDemo(jeu = creerJeuDemo(), utilisateur = "demo") {
   const client = fauxSupabase({ ...jeu, filtrer: true, lienParDefaut: imageDemo, garder: garderLocal });
-  const session = { user: { id: utilisateur, email: COMPTES[utilisateur] } };
+  const session = { user: { id: utilisateur, email: COMPTES[utilisateur], user_metadata: { mot_de_passe_choisi: true } } };
   client.auth = {
     getSession: () => Promise.resolve({ data: { session }, error: null }),
     onAuthStateChange: () => ({ data: { subscription: { unsubscribe: () => {} } } }),
     signInWithOtp: () => Promise.resolve({ error: null }),
+    signInWithPassword: () => Promise.resolve({ data: {}, error: null }),
+    updateUser: () => Promise.resolve({ data: {}, error: null }),
     signOut: () => Promise.resolve({ error: null }),
   };
   return client;

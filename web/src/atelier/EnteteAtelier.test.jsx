@@ -8,6 +8,7 @@ it("marque la page active et déconnecte", () => {
   expect(screen.getByText("Demandes")).toHaveClass("actif");
   expect(screen.getByText("Factures")).toHaveAttribute("href", "#/atelier-factures");
   expect(screen.getByText("Documents")).toHaveAttribute("href", "#/atelier-documents");
+  expect(screen.getByText("Mot de passe")).toHaveAttribute("href", "#/mot-de-passe");
   fireEvent.click(screen.getByText("Se déconnecter"));
   expect(onDeconnexion).toHaveBeenCalled();
 });

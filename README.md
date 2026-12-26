@@ -84,3 +84,11 @@ Avec une vraie base : `web/.env.local` avec `VITE_SUPABASE_URL` et
 - Règles d'attribution automatique des alertes, archives zip, export des dossiers.
 - Préparations : prix non fixés (le contrat 2026-004 les renvoie à Easymove ;
   avenant à faire pour qu'EasyStock les vende) ; aucune notification par mail.
+
+## ATLAS
+
+La migration 21 crée une lecture agrégée de tous les espaces. ATLAS appelle
+GET /rest/v1/rpc/atlas_activite avec la clé publique et un en-tête x-atlas
+confidentiel de 64 caractères. Seule l’empreinte SHA-256 est conservée dans
+atlas_prive.acces. Vider cette table coupe la lecture. Aucun accès aux pièces
+ni aux lignes individuelles. Le test atlas_test.sql couvre les droits et les dates.
